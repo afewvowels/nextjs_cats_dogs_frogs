@@ -1,34 +1,49 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Cats, Dogs & Frogs
 
-## Getting Started
+A browser demo of a two-player card game designed for e-ink cards: three cards each, tapped together to attack, with one deck device in the middle. Play the computer, or watch it play itself. Every card is at `/cards`.
 
-First, run the development server:
+## Run it
 
-```bash
+```
+npm install
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000. There is no database, no server code and no environment variables: every page is static.
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+| Command | What it does |
+|---|---|
+| `npm run build` | Production build |
+| `npm test` | Rules and computer player tests |
+| `npm run balance` | Plays 200 matches per pairing and prints win rates. `npm run balance -- 500 hard` for more, tougher games |
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+## The rules
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+- 15 health, and 3 cards in total per player, whether in hand or in play. Hands are face up. The play area starts empty, and creatures go there from the hand.
+- Once per turn, tap the deck to swap a card in your hand or fill a blank one. It deals from your own 20-card deck, which reshuffles when it runs out.
+- Play and attack with as many creatures as you like. Creatures block attacks on their player. The attacker picks the target.
+- A used ability or buff goes blank and can't be filled until your next turn. So does a creature that runs out of defense.
+- An undamaged creature can go back to your hand during your turn.
 
-## Learn More
+These parts were added to make the demo playable, and are switches in `RULES` in `lib/game/engine.ts`:
 
-To learn more about Next.js, take a look at the following resources:
+- `hitBack`: a creature that is attacked deals its damage back.
+- `arriveTired`: creatures can't attack the turn they are played (Pounce can).
+- `deploys`: how many creatures you can put in play each turn. 3, so no limit.
+- `firstPlayerDraws`: off, so whoever goes first has no deck tap on turn one.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Where things are
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+| Path | What |
+|---|---|
+| `lib/game/cards.ts` | All 30 cards, creature powers, deck lists. Change numbers here, then run `npm run balance` |
+| `lib/game/engine.ts` | The rules, as pure functions with a seeded shuffle |
+| `lib/game/ai.ts` | The computer player. It sees both open hands but never the deck order |
+| `lib/art.ts` | Card art, drawn in code and dithered to black and white |
+| `components/Table.tsx` | The match screen |
+| `components/Discards.tsx` | Looking through a discard pile |
+| `components/EinkCard.tsx` | One card: shell, screen, refresh flash and ghosting |
 
-## Deploy on Vercel
+Fonts are in `app/fonts`: Magic Pixel for titles (always lowercase) and numbers, Super Kiddy Sans for everything else. Both are licensed from Envato, not open source.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+The 2021 card editor (Next.js 11 and Firebase) is in the git history at `f66bec3`.
