@@ -13,7 +13,7 @@
   --title: "Magic Pixel", "Super Kiddy Sans", cursive;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--white); }
+html { cursor: default; scroll-behavior: smooth; background: var(--white); }
 body {
   display: flex; flex-direction: column; margin: 0; min-height: 100dvh; color: var(--black); font: 400 1.0625rem/1.4 var(--body);
   background:
@@ -197,6 +197,20 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } legend { font-weigh
 .gallery section { padding-top: 56px; } .faction-head { display: grid; gap: 8px; margin-bottom: 22px; } .gallery h2 { font-size: 4rem; } .faction-head p { max-width: 62ch; }
 .gallery ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(188px, 1fr)); gap: 28px 20px; } .gallery li p { margin-top: 12px; line-height: 1.25; text-wrap: pretty; }
 @media (max-width: 480px) { .gallery ul { grid-template-columns: 1fr 1fr; gap: 22px 12px; } .gallery li p { font-size: 1rem; } }
+.card-open { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 6%/4.4%; }
+
+/* One card, large, over a greyed-out page */
+.lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0; background: none; color: var(--white); overflow: hidden; }
+.lightbox[open] { display: grid; grid-template-rows: auto minmax(2.6em, auto) auto; place-content: center; justify-items: center; gap: 16px; }
+.lightbox::backdrop { background: rgb(33 33 33 / .6); }
+.lightbox :focus-visible { outline-color: var(--white); }
+.big-card { width: min(88vw, 520px, calc((100dvh - 180px) * .714)); }
+.lightbox p:empty { visibility: hidden; }
+.lightbox p { align-self: center; max-width: 34ch; padding: 6px 14px; border-radius: 8px; background: var(--black); text-align: center; text-wrap: balance; font-size: 1.2rem; line-height: 1.3; }
+.lightbox-nav { display: flex; gap: 12px; } .lightbox .go { background: var(--white); color: var(--black); }
+@media (prefers-reduced-motion: no-preference) { .lightbox[open] .big-card { animation: lift .22s cubic-bezier(.3, 1.2, .5, 1); } }
+@keyframes lift { from { scale: .86; opacity: 0; } }
+
 .lost { min-height: calc(100dvh - 44px); padding: 24px 24px 68px; display: grid; gap: 18px; place-content: center; text-align: center; } .lost h1 { font-size: 4rem; }
 
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; scroll-behavior: auto !important; } .flash { display: none; } .pop { animation-timing-function: steps(1); } }
